@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 - He Jianglin</title>
+  <link rel="stylesheet" href="asset/style.css">
+</head>
+<body>
+  <div class="topbar"><span class="zh">何疆林 · 关于我</span><span class="en">He Jianglin · About Me</span></div>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="dot"></span>He Jianglin</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+          <a href="about.html" class="active"><span class="zh">关于我</span><span class="en">About</span></a>
+          <a href="projects.html"><span class="zh">项目作品</span><span class="en">Projects</span></a>
+          <a href="contact.html"><span class="zh">联系我</span><span class="en">Contact</span></a>
+        </nav>
+        <div class="lang-switch">
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <p class="eyebrow">ABOUT ME</p>
+    <h1><span class="zh">关于我</span><span class="en">About Me</span></h1>
+    <p class="sub"><span class="zh">一个喜欢硬件、代码、辩论与长跑的电子信息工程学生。</span><span class="en">An Electronic Information Engineering student who loves hardware, code, debate and running.</span></p>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="panel split">
+        <div>
+          <h2 class="block-title"><span class="zh">个人简介</span><span class="en">Profile</span></h2>
+          <p><span class="zh">我叫何疆林，来自重庆武隆，就读于昆明理工大学电子信息工程专业，电子261班。</span><span class="en">My name is He Jianglin. I'm from Wulong, Chongqing, and study Electronic Information Engineering at Kunming University of Science and Technology, Class 261.</span></p>
+          <p><span class="zh">平时喜欢嵌入式开发、辩论与长跑。动手做硬件、拆解论证、跑完一段长距离，都能让我保持专注和清醒。</span><span class="en">I enjoy embedded development, debate and running. Building hardware, breaking down arguments and finishing a long run all keep me focused and clear-headed.</span></p>
+        </div>
+        <div class="data-cards">
+          <div class="data-card">
+            <div class="num">585</div>
+            <div class="label"><span class="zh">高考分数</span><span class="en">Gaokao Score</span></div>
+          </div>
+          <div class="data-card">
+            <div class="num">1h30</div>
+            <div class="label"><span class="zh">半马成绩</span><span class="en">Half Marathon</span></div>
+          </div>
+          <div class="data-card">
+            <div class="num">3</div>
+            <div class="label"><span class="zh">辩论三辩</span><span class="en">Third Debater</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2 class="block-title"><span class="zh">专业兴趣</span><span class="en">Professional Interests</span></h2>
+          <ul class="check-list">
+            <li><span class="zh">C语言调试</span><span class="en">C Debugging</span></li>
+            <li><span class="zh">STM32嵌入式</span><span class="en">STM32 Embedded</span></li>
+            <li><span class="zh">电路实验</span><span class="en">Circuit Experiments</span></li>
+            <li><span class="zh">信号处理学习</span><span class="en">Signal Processing</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2 class="block-title"><span class="zh">个人特质</span><span class="en">Personal Traits</span></h2>
+          <ul class="check-list">
+            <li><span class="zh">目标导向</span><span class="en">Goal-oriented</span></li>
+            <li><span class="zh">擅长逻辑拆解</span><span class="en">Logical analysis</span></li>
+            <li><span class="zh">动手调试</span><span class="en">Hands-on debugging</span></li>
+            <li><span class="zh">抗压稳定</span><span class="en">Calm under pressure</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="block-title"><span class="zh">未来规划</span><span class="en">Future Plans</span></h2>
+        <p><span class="zh">现阶段夯实C语言与电路基础，深耕嵌入式方向，逐步积累项目案例，目标成为扎实的电子工程师。</span><span class="en">For now, I'm strengthening my C and circuit fundamentals, going deeper into embedded systems and building up project cases, aiming to become a solid electronics engineer.</span></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><span class="zh">© 2026 何疆林 | 个人作品集网站</span><span class="en">© 2026 He Jianglin | Personal Portfolio Website</span></footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var zhTitle = '关于我 - He Jianglin';
+      var enTitle = 'About - He Jianglin';
+      function getLang() {
+        var saved = null;
+        try { saved = localStorage.getItem('hl-lang'); } catch (e) {}
+        return saved === 'en' ? 'en' : 'zh-CN';
+      }
+      function apply() {
+        var lang = root.getAttribute('lang') === 'en' ? 'en' : 'zh-CN';
+        var buttons = document.querySelectorAll('.lang-switch button');
+        for (var i = 0; i < buttons.length; i++) {
+          var target = buttons[i].getAttribute('data-lang') === 'en' ? 'en' : 'zh-CN';
+          buttons[i].classList.toggle('active', target === lang);
+        }
+        document.title = lang === 'en' ? enTitle : zhTitle;
+      }
+      root.setAttribute('lang', getLang());
+      var buttons = document.querySelectorAll('.lang-switch button');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].addEventListener('click', function () {
+          var lang = this.getAttribute('data-lang') === 'en' ? 'en' : 'zh-CN';
+          root.setAttribute('lang', lang);
+          try { localStorage.setItem('hl-lang', lang); } catch (e) {}
+          apply();
+        });
+      }
+      apply();
+    })();
+  </script>
+</body>
+</html>

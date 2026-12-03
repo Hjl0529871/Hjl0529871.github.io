@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我 - He Jianglin</title>
+  <link rel="stylesheet" href="asset/style.css">
+</head>
+<body>
+  <div class="topbar"><span class="zh">何疆林 · 联系我</span><span class="en">He Jianglin · Contact</span></div>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="dot"></span>He Jianglin</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+          <a href="about.html"><span class="zh">关于我</span><span class="en">About</span></a>
+          <a href="projects.html"><span class="zh">项目作品</span><span class="en">Projects</span></a>
+          <a href="contact.html" class="active"><span class="zh">联系我</span><span class="en">Contact</span></a>
+        </nav>
+        <div class="lang-switch">
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <p class="eyebrow">CONTACT ME</p>
+    <h1><span class="zh">联系我</span><span class="en">Contact Me</span></h1>
+    <p class="sub"><span class="zh">欢迎交流学习、项目合作。</span><span class="en">Feel free to reach out for learning exchanges and project collaboration.</span></p>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="panel contact-panel">
+        <h2 class="block-title"><span class="zh">联系方式</span><span class="en">Contact Info</span></h2>
+        <ul class="info-list">
+          <li><span class="label"><span class="zh">姓名</span><span class="en">Name</span></span><span class="value">何疆林</span></li>
+          <li><span class="label"><span class="zh">学校</span><span class="en">University</span></span><span class="value"><span class="zh">昆明理工大学</span><span class="en">Kunming University of Science and Technology</span></span></li>
+          <li><span class="label"><span class="zh">专业班级</span><span class="en">Major &amp; Class</span></span><span class="value"><span class="zh">电子261</span><span class="en">Class 261</span></span></li>
+          <li><span class="label"><span class="zh">邮箱</span><span class="en">Email</span></span><span class="value"><a href="mailto:2702803848@qq.com">2702803848@qq.com</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><span class="zh">© 2026 何疆林 | 个人作品集网站</span><span class="en">© 2026 He Jianglin | Personal Portfolio Website</span></footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var zhTitle = '联系我 - He Jianglin';
+      var enTitle = 'Contact - He Jianglin';
+      function getLang() {
+        var saved = null;
+        try { saved = localStorage.getItem('hl-lang'); } catch (e) {}
+        return saved === 'en' ? 'en' : 'zh-CN';
+      }
+      function apply() {
+        var lang = root.getAttribute('lang') === 'en' ? 'en' : 'zh-CN';
+        var buttons = document.querySelectorAll('.lang-switch button');
+        for (var i = 0; i < buttons.length; i++) {
+          var target = buttons[i].getAttribute('data-lang') === 'en' ? 'en' : 'zh-CN';
+          buttons[i].classList.toggle('active', target === lang);
+        }
+        document.title = lang === 'en' ? enTitle : zhTitle;
+      }
+      root.setAttribute('lang', getLang());
+      var buttons = document.querySelectorAll('.lang-switch button');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].addEventListener('click', function () {
+          var lang = this.getAttribute('data-lang') === 'en' ? 'en' : 'zh-CN';
+          root.setAttribute('lang', lang);
+          try { localStorage.setItem('hl-lang', lang); } catch (e) {}
+          apply();
+        });
+      }
+      apply();
+    })();
+  </script>
+</body>
+</html>

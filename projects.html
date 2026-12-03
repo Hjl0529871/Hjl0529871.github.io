@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目作品 - He Jianglin</title>
+  <link rel="stylesheet" href="asset/style.css">
+</head>
+<body>
+  <div class="topbar"><span class="zh">何疆林 · 项目作品</span><span class="en">He Jianglin · Projects</span></div>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="dot"></span>He Jianglin</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="index.html"><span class="zh">首页</span><span class="en">Home</span></a>
+          <a href="about.html"><span class="zh">关于我</span><span class="en">About</span></a>
+          <a href="projects.html" class="active"><span class="zh">项目作品</span><span class="en">Projects</span></a>
+          <a href="contact.html"><span class="zh">联系我</span><span class="en">Contact</span></a>
+        </nav>
+        <div class="lang-switch">
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <p class="eyebrow">MY PROJECTS</p>
+    <h1><span class="zh">项目作品</span><span class="en">Projects</span></h1>
+    <p class="sub"><span class="zh">课程实验、代码练习与嵌入式实践项目持续更新中。</span><span class="en">Course experiments, coding exercises and embedded projects, continuously updated.</span></p>
+  </section>
+
+  <main class="section">
+    <div class="container grid-3">
+      <a class="project-card" href="images/project1-led.jpg" target="_blank" rel="noopener">
+        <span class="tag"><span class="zh">嵌入式</span><span class="en">Embedded</span></span>
+        <h3><span class="zh">STM32 LED点灯实验</span><span class="en">STM32 LED Blink Experiment</span></h3>
+        <p><span class="zh">掌握GPIO基础与流水灯实验，熟悉标准库开发流程。</span><span class="en">Master GPIO basics and running-light experiments, getting familiar with the standard library workflow.</span></p>
+        <div class="hint"><span class="zh">查看图片</span><span class="en">View Image</span><span class="arrow">↗</span></div>
+      </a>
+      <a class="project-card" href="images/project2-score.png" target="_blank" rel="noopener">
+        <span class="tag"><span class="zh">C语言</span><span class="en">C</span></span>
+        <h3><span class="zh">C语言成绩管理小程序</span><span class="en">C Score Management Program</span></h3>
+        <p><span class="zh">控制台程序，支持成绩录入、查询与排序，并使用文件保存数据。</span><span class="en">A console program for entering, querying and sorting scores, with data saved to files.</span></p>
+        <div class="hint"><span class="zh">查看图片</span><span class="en">View Image</span><span class="arrow">↗</span></div>
+      </a>
+      <a class="project-card" href="images/project3-serial.jpg" target="_blank" rel="noopener">
+        <span class="tag"><span class="zh">嵌入式</span><span class="en">Embedded</span></span>
+        <h3><span class="zh">串口通信调试练习</span><span class="en">Serial Communication Debugging</span></h3>
+        <p><span class="zh">使用SSCOM进行串口收发练习，学习串口调试的基本方法。</span><span class="en">Practicing serial sending and receiving with SSCOM to learn basic serial debugging methods.</span></p>
+        <div class="hint"><span class="zh">查看图片</span><span class="en">View Image</span><span class="arrow">↗</span></div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer"><span class="zh">© 2026 何疆林 | 个人作品集网站</span><span class="en">© 2026 He Jianglin | Personal Portfolio Website</span></footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var zhTitle = '项目作品 - He Jianglin';
+      var enTitle = 'Projects - He Jianglin';
+      function getLang() {
+        var saved = null;
+        try { saved = localStorage.getItem('hl-lang'); } catch (e) {}
+        return saved === 'en' ? 'en' : 'zh-CN';
+      }
+      function apply() {
+        var lang = root.getAttribute('lang') === 'en' ? 'en' : 'zh-CN';
+        var buttons = document.querySelectorAll('.lang-switch button');
+        for (var i = 0; i < buttons.length; i++) {
+          var target = buttons[i].getAttribute('data-lang') === 'en' ? 'en' : 'zh-CN';
+          buttons[i].classList.toggle('active', target === lang);
+        }
+        document.title = lang === 'en' ? enTitle : zhTitle;
+      }
+      root.setAttribute('lang', getLang());
+      var buttons = document.querySelectorAll('.lang-switch button');
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].addEventListener('click', function () {
+          var lang = this.getAttribute('data-lang') === 'en' ? 'en' : 'zh-CN';
+          root.setAttribute('lang', lang);
+          try { localStorage.setItem('hl-lang', lang); } catch (e) {}
+          apply();
+        });
+      }
+      apply();
+    })();
+  </script>
+</body>
+</html>
